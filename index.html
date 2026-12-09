@@ -537,7 +537,7 @@ addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;con
  if(e.data.keepx=='enter'&&f){S.logged=true;save();V={n:'home'};render();f.style.transition='opacity .7s ease';f.style.opacity='0';setTimeout(()=>f.remove(),750)}});
 /* ---------- boot ---------- */
 load();
-try{if(!new URLSearchParams(location.search).get('shop')&&localStorage.kxe!=='1'){S.logged=false;save();localStorage.kxe='1'}}catch(e){}
+try{if(!new URLSearchParams(location.search).get('shop')&&!sessionStorage.kxs){S.logged=false;save();sessionStorage.kxs='1'}}catch(e){}
 (function(){const q=new URLSearchParams(location.search);if(q.get('shop')){V={n:'cust'};S.logged=true}})();
 render();
 ent();
