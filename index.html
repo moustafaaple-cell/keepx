@@ -501,7 +501,7 @@ function act(el,e){const a=el.dataset.a,v=el.dataset.v;if(!D&&['dname','dprice',
  case'tryauto':{const c=[];S.products.forEach(p=>p.colors.forEach(x=>p.sizes.forEach(s=>{if((p.stock[x+'|'+s]||0)>0)c.push([p,x,s])})));const lowFirst=c.sort((a,b)=>(a[0].stock[a[1]+'|'+a[2]])-(b[0].stock[b[1]+'|'+b[2]]))[0];if(!lowFirst){toast(t('nostock'));return}const L=sale(lowFirst[0].id,lowFirst[1],lowFirst[2],1,true);toast(L.length+' ✓');render(true);break}
  case'thr':S.thr=+el.value||0;save();break;case'stdays':S.stale=+el.value||14;save();break;case'shopn':S.shop=el.value;save();break;
  case'reset':{if(!confirm(ar()?'هيتم مسح كل التعديلات والرجوع للبيانات التجريبية. متأكد؟':'This erases all your changes and restores the sample data. Sure?'))return;const l=S.lang,lg=S.logged;S=seed();S.dis={};S.cart=[];S.lang=l;S.logged=lg;save();toast(t('resetd'));render(true);break}
- case'logout':S.logged=false;save();V={n:'home'};render();break;
+ case'logout':S.logged=false;save();V={n:'home'};render();ent();break;
  case'cq':V.cq=el.value;render(true);break;
  }}
 function pv(){const d=D,w=d.disc=='pct'&&d.dv?+d.price*(1-d.dv/100):d.disc=='new'&&d.dv?+d.dv:+d.price;const e=document.getElementById('pv');if(e)e.textContent=money(isFinite(w)?w:0);const o=document.getElementById('po');if(o)o.textContent=money(+d.price||0)}
@@ -531,9 +531,13 @@ function splash(){const sp=document.getElementById('sp');const u=new URLSearchPa
  document.getElementById('spl').onclick=()=>{S.lang=ar()?'en':'ar';save();document.documentElement.dir=ar()?'rtl':'ltr';splash2()};
  function splash2(){sessionStorage.removeItem('sp');sp.style.display='none';splash()}
  document.getElementById('spe').onclick=()=>{vib();speak();sessionStorage.sp=1;alive=false;sp.classList.add('out');setTimeout(()=>sp.style.display='none',950)}}
+/* ---------- entry (ivory portrait screen in entry.html) ---------- */
+function ent(){const u=new URLSearchParams(location.search);if(S.logged||u.get('nosplash')!==null||u.get('shop')||document.getElementById('ent'))return;const f=document.createElement('iframe');f.id='ent';f.title='Keep-X';f.src='entry.html?l='+(S.lang=='en'?'en':'ar');f.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;border:0;z-index:9999;background:#eadfcc';document.body.appendChild(f)}
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;const f=document.getElementById('ent');if(e.data.keepx=='lang'&&(e.data.lang=='ar'||e.data.lang=='en')){S.lang=e.data.lang;save();document.documentElement.dir=ar()?'rtl':'ltr'}
+ if(e.data.keepx=='enter'&&f){S.logged=true;save();V={n:'home'};render();f.style.transition='opacity .7s ease';f.style.opacity='0';setTimeout(()=>f.remove(),750)}});
 /* ---------- boot ---------- */
 load();
 (function(){const q=new URLSearchParams(location.search);if(q.get('shop')){V={n:'cust'};S.logged=true}})();
 render();
-splash();
+ent();
 </script></body></html>
