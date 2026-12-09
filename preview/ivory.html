@@ -476,15 +476,14 @@ async function drawPoster(prev){await Promise.all(["600 60px 'Bodoni Moda'","700
   const nm=S.shop||t('shop');let fs=104;x.font=`600 ${fs}px 'Bodoni Moda','Amiri',serif`;while(x.measureText(nm).width>W-300&&fs>48){fs-=4;x.font=`600 ${fs}px 'Bodoni Moda','Amiri',serif`}
   tx(nm,W/2,580,`600 ${fs}px 'Bodoni Moda','Amiri',serif`,INK,0);
   x.strokeStyle=GL;x.lineWidth=2;x.beginPath();x.moveTo(300,655);x.lineTo(W/2-34,655);x.moveTo(W/2+34,655);x.lineTo(W-300,655);x.stroke();orn(W/2,655);
-  tx('امسح الكود لتتصفح التشكيلة',W/2,765,"700 70px Amiri,serif",INK,0);
-  tx('SCAN TO EXPLORE THE COLLECTION',W/2,825,"500 28px Outfit,sans-serif",G,7);
+  tx('امسح الكود لتتصفح التشكيلة',W/2,738,"700 70px Amiri,serif",INK,0);
+  tx('SCAN TO EXPLORE THE COLLECTION',W/2,852,"500 28px Outfit,sans-serif",G,7);
   // QR panel
-  const PW=600,px=(W-PW)/2,py=890;x.fillStyle='#fffdf8';x.shadowColor='rgba(90,66,30,.18)';x.shadowBlur=40;x.shadowOffsetY=14;x.fillRect(px,py,PW,PW);x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
+  const PW=600,px=(W-PW)/2,py=905;x.fillStyle='#fffdf8';x.shadowColor='rgba(90,66,30,.18)';x.shadowBlur=40;x.shadowOffsetY=14;x.fillRect(px,py,PW,PW);x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
   x.strokeStyle=G;x.lineWidth=2;x.strokeRect(px,py,PW,PW);
   const b=66,L=60;x.strokeStyle=OR;x.lineWidth=6;[[px,py,1,1],[px+PW,py,-1,1],[px,py+PW,1,-1],[px+PW,py+PW,-1,-1]].forEach(([ax,ay,sx,sy])=>{x.beginPath();x.moveTo(ax+sx*(-14),ay+sy*(-14+L));x.lineTo(ax+sx*(-14),ay+sy*(-14));x.lineTo(ax+sx*(-14+L),ay+sy*(-14));x.stroke()});
   const n=QRM.length,mm=4,m=(PW-2*b)/(n+2*mm*0+0);const cell=(PW-2*b)/(n);x.fillStyle=INK;for(let yy=0;yy<n;yy++)for(let xx=0;xx<n;xx++)if(QRM[yy][xx])x.fillRect(px+b+xx*cell,py+b+yy*cell,cell+.6,cell+.6);
-  tx('الأسعار والمتوفر لحظة بلحظة',W/2,1565,"400 44px Amiri,serif",'#5e5342',0);
-  tx(SHOPURL.replace('https://',''),W/2,1612,"400 24px Outfit,sans-serif",'#8a7c66',1);
+  tx('الأسعار والمتوفر لحظة بلحظة',W/2,1588,"400 44px Amiri,serif",'#5e5342',0);
   x.font="600 40px 'Bodoni Moda',serif";x.textAlign='left';const kw=x.measureText('K').width,xw=x.measureText('X').width;const sx0=W/2-(kw+xw)/2-0;tx('K',sx0,1655,"600 40px 'Bodoni Moda',serif",INK,0,'left');tx('X',sx0+kw,1655,"600 40px 'Bodoni Moda',serif",OR,0,'left');
   return c};
  if(S.logo){await new Promise(res=>{const im=new Image();im.onload=()=>{x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();const k=Math.max(2*R/im.width,2*R/im.height);x.drawImage(im,cx-im.width*k/2,cy-im.height*k/2,im.width*k,im.height*k);x.restore();res()};im.onerror=res;im.src=S.logo})}
