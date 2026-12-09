@@ -230,7 +230,7 @@ shirt:'<path d="M8 3l-5 4 3 4 2-1v11h8V10l2 1 3-4-5-4a4 4 0 01-8 0z"/>',pants:'<
 sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>',wa:'<path d="M4 20l1.5-4.5A8 8 0 1112 20a8 8 0 01-4-1z"/>'};
 const ico=(n,x='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${x}>${I[n]||''}</svg>`;
 /* ---------- helpers ---------- */
-function toast(m){document.querySelectorAll('.toast').forEach(e=>e.remove());const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),3000)}
+function toast(m,ms){document.querySelectorAll('.toast').forEach(e=>e.remove());const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),ms||3000)}
 function vib(){try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function varCode(p,c,s){return p.code+String(p.colors.indexOf(c)+1).padStart(2,'0')+String(p.sizes.indexOf(s)+1).padStart(2,'0')}
@@ -383,7 +383,11 @@ function fixImg(img,zoom){const W=700,r=Math.min(1,W/Math.max(img.width,img.heig
  let bw=x1-x0,bh=y1-y0,side=Math.max(bw,bh)*1.18/zoom,cx=(x0+x1)/2,cy=(y0+y1)/2;
  const o=document.createElement('canvas');o.width=o.height=600;const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,600,600);ox.drawImage(c,cx-side/2,cy-side/2,side,side,0,0,600,600);return o.toDataURL('image/jpeg',.78)}
 function readFile(f,cb){const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>cb(im,fr.result);im.src=fr.result};fr.readAsDataURL(f)}
-function procPhoto(){if(!D||!D._im)return;D.img=fixImg(D._im,D.zoom)}
+function composeCut(im,zoom){const W=800,r=Math.min(1,W/Math.max(im.width,im.height)),w=Math.round(im.width*r),h=Math.round(im.height*r),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=0,y1=0,n=0;for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++)if(d[(y*w+xx)*4+3]>40){n++;if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(n<w*h*0.01)return null;const bw=x1-x0,bh=y1-y0,side=Math.max(bw,bh)*1.08/zoom,cx=(x0+x1)/2,cy=(y0+y1)/2;const o=document.createElement('canvas');o.width=o.height=600;const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,600,600);ox.drawImage(c,cx-side/2,cy-side/2,side,side,0,0,600,600);return o.toDataURL('image/jpeg',.82)}
+let _bgm=null;function loadBg(){return _bgm||(_bgm=import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm').catch(e=>{_bgm=null;throw e}))}
+function procPhoto(){if(!D||!D._im)return;if(D._cut){const u=composeCut(D._cut,D.zoom);if(u){D.img=u;return}}D.img=fixImg(D._im,D.zoom)}
+async function aiCut(){const im=D._im,tok=im;try{D.ai='run';toast(ar()?'جارٍ قص المنتج بالذكاء الاصطناعي... أول مرة بينزّل النموذج (حوالي 55 ميجا) وبعدها يتحفظ':'Cutting out the product with AI... first time downloads the model (~55 MB), then it is cached',9000);const m=await loadBg();const mx=1100,r=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const blob=await new Promise(rs=>c.toBlob(rs,'image/png'));const out=await m.removeBackground(blob,{publicPath:'https://staticimgly.com/@imgly/background-removal-data/1.5.5/dist/',model:'isnet_quint8',output:{format:'image/png'}});const u=URL.createObjectURL(out),ci=new Image();await new Promise((rs,rj)=>{ci.onload=rs;ci.onerror=rj;ci.src=u});if(D&&D._im===tok){D._cut=ci;D.ai='ok';procPhoto();render(true);toast(ar()?'تم القص التلقائي':'Auto cut-out done')}}catch(e){window._aierr=String(e&&e.stack||e).slice(0,400);if(D&&D._im===tok){D.ai='fail';render(true);toast(ar()?'تعذّر القص الذكي (محتاج إنترنت)، استخدمت الضبط البسيط':'AI cut-out unavailable (needs internet), used the simple fix instead')}}}
 /* ---------- events ---------- */
 let lastTap=0;
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.ib,.card.tap');if(!b)return;const r=b.getBoundingClientRect();b.style.setProperty('--rx',(e.clientX-r.left)+'px');b.style.setProperty('--ry',(e.clientY-r.top)+'px');b.classList.add('rip');setTimeout(()=>b.classList.remove('rip'),60)},true);
@@ -413,7 +417,7 @@ function act(el,e){const a=el.dataset.a,v=el.dataset.v;if(!D&&['dname','dprice',
  case'disc':D.disc=v;D.dv='';render(true);break;
  case'dsz':case'dcl':{const k=a=='dsz'?'sizes':'colors';D[k]=D[k].includes(v)?D[k].filter(x=>x!=v):[...D[k],v];render(true);break}
  case'dst':D.stock[el.dataset.k]=Math.max(0,+el.value||0);break;
- case'file':{const f=el.files[0];if(!f)return;readFile(f,(im,url)=>{D._im=im;D.orig=url;D.zoom=1;D.show='after';procPhoto();render(true);toast(t('auto'))});break}
+ case'file':{const f=el.files[0];if(!f)return;readFile(f,(im,url)=>{D._im=im;D._cut=null;D.orig=url;D.zoom=1;D.show='after';procPhoto();render(true);aiCut()});break}
  case'show':D.show=v;render(true);break;
  case'zoom':D.zoom=+el.value;procPhoto();render(true);break;
  case'recog':{if(!D.img){toast(t('photoh'));return}const im=D._im,r=im.width/im.height,c=r>1.25?'shoes':r<0.8?'pants':'shirt';D.cat=c;toast(t('recdone',{c:op('cat',c)}));render(true);break}
