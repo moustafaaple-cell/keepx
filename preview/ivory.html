@@ -161,8 +161,11 @@ h3{color:var(--ink);font-family:var(--sf);font-size:17px;font-weight:700}
 .btn::after,.ib::after,.card.tap::after{background:radial-gradient(circle at var(--rx,50%) var(--ry,50%),rgba(200,114,47,.28) 0,transparent 60%)}
 input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date],select,textarea{background:var(--in);color:var(--ink);border-color:var(--ln)}
 input:focus,select:focus,textarea:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(200,114,47,.13)}
-select{background-image:none;padding-inline-end:13px}
+
 select option{background:#fffdf8;color:var(--ink)}
+select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1.5l5 5 5-5' fill='none' stroke='%238f6330' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-size:12px 8px;background-position:calc(100% - 14px) 50%;padding-inline-end:36px}
+[dir=rtl] select{background-position:14px 50%}
+
 .chip{background:var(--in);color:var(--ink)}
 .chip.on{background:var(--ink);color:#f7f1e4;border-color:var(--ink)}
 .seg{background:var(--in)}.seg button.on{background:var(--ink);color:#f7f1e4}
@@ -615,7 +618,7 @@ function splash(){const sp=document.getElementById('sp');const u=new URLSearchPa
  function splash2(){sessionStorage.removeItem('sp');sp.style.display='none';splash()}
  document.getElementById('spe').onclick=()=>{vib();speak();sessionStorage.sp=1;alive=false;sp.classList.add('out');setTimeout(()=>sp.style.display='none',950)}}
 /* ---------- entry (ivory portrait screen in entry.html) ---------- */
-function ent(){const u=new URLSearchParams(location.search);if(S.logged||u.get('nosplash')!==null||u.get('shop')||document.getElementById('ent'))return;const f=document.createElement('iframe');f.id='ent';f.title='Keep-X';f.src='../entry.html?bv=6&l='+(S.lang=='en'?'en':'ar')+(S.shop?'&n='+encodeURIComponent(S.shop):'');f.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;border:0;z-index:9999;background:#eadfcc';document.body.appendChild(f)}
+function ent(){const u=new URLSearchParams(location.search);if(S.logged||u.get('nosplash')!==null||u.get('shop')||document.getElementById('ent'))return;const f=document.createElement('iframe');f.id='ent';f.title='Keep-X';f.src='entry2.html?bv=7&l='+(S.lang=='en'?'en':'ar')+(S.shop?'&n='+encodeURIComponent(S.shop):'');f.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;border:0;z-index:9999;background:#eadfcc';document.body.appendChild(f)}
 addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;const f=document.getElementById('ent');if(e.data.keepx=='lang'&&(e.data.lang=='ar'||e.data.lang=='en')){S.lang=e.data.lang;save();document.documentElement.dir=ar()?'rtl':'ltr'}
  if(e.data.keepx=='enter'&&f){S.logged=true;save();V={n:'home'};render();f.style.transition='opacity .7s ease';f.style.opacity='0';setTimeout(()=>f.remove(),750)}});
 /* ---------- boot ---------- */
