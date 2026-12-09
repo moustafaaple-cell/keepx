@@ -169,6 +169,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  if(a=='lang'){lang=lang=='ar'?'en':'ar';if(parent!==window)parent.postMessage({keepx:'lang',lang},location.origin);build(false);if(dock){dock=false;}}
  if(a=='m'){mode=b.dataset.v;sent=false;build(true)}
  if(a=='send'){sent=true;build(true)}
- if(a=='verify'){const c=document.getElementById('cd').value;if(c!='1234'){b.firstChild.textContent=L('الكود غير صحيح','Wrong code');return}const r=b.getBoundingClientRect();end({x:r.left+r.width/2,y:r.top+r.height/2});if(parent!==window)setTimeout(()=>parent.postMessage({keepx:'enter'},location.origin),2500)}});
+ if(a=='verify'){const c=document.getElementById('cd').value;if(c!='1234'){b.firstChild.textContent=L('الكود غير صحيح','Wrong code');return}const r=b.getBoundingClientRect();end({x:r.left+r.width/2,y:r.top+r.height/2});if(parent!==window)setTimeout(()=>parent.postMessage({keepx:'enter'},location.origin),5300)}});
 build(false);
 </script></body></html>
