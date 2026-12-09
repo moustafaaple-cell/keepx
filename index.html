@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0906;--bg2:#17100a;--s1:#1b140d;--s2:#241a11;--ln:rgba(223,123,48,.2);--or:#df7b30;--am:#f3b36b;--cr:#f6f2e9;--mt:#a89a88;--tl:#1f4e5e;--rd:#e5604d;--gr:#7bc98f;--hf:'El Messiri','IBM Plex Sans Arabic',serif;--bf:'IBM Plex Sans Arabic','El Messiri',system-ui,sans-serif}
+:root{--sab:env(safe-area-inset-bottom,0px);--bg:#0d0906;--bg2:#17100a;--s1:#1b140d;--s2:#241a11;--ln:rgba(223,123,48,.2);--or:#df7b30;--am:#f3b36b;--cr:#f6f2e9;--mt:#a89a88;--tl:#1f4e5e;--rd:#e5604d;--gr:#7bc98f;--hf:'El Messiri','IBM Plex Sans Arabic',serif;--bf:'IBM Plex Sans Arabic','El Messiri',system-ui,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
 html,body{height:100%;background:var(--bg);color:var(--cr);font-family:var(--bf);overscroll-behavior:none}
 body{overflow:hidden;font-size:15px}
@@ -19,15 +19,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hd .tag{font-size:10px;color:var(--am);border:1px solid var(--ln);border-radius:20px;padding:2px 8px;white-space:nowrap}
 .ib{width:36px;height:36px;border-radius:11px;border:1px solid var(--ln);background:var(--s1);display:grid;place-items:center;cursor:pointer;color:var(--am);font-weight:600;font-size:13px;position:relative;overflow:hidden}
 .ib svg{width:19px;height:19px}
-main{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 16px 100px;-webkit-overflow-scrolling:touch}
+main{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 16px calc(96px + var(--sab));-webkit-overflow-scrolling:touch}
 .sample{font-size:11px;text-align:center;color:var(--mt);padding:5px;border-bottom:1px dashed var(--ln);background:rgba(223,123,48,.05)}
-nav{position:absolute;bottom:0;left:0;right:0;display:flex;padding:8px 8px calc(env(safe-area-inset-bottom) + 8px);background:linear-gradient(transparent,#0d0906 35%);backdrop-filter:blur(10px);z-index:3}
-nav div.in{display:flex;width:100%;background:rgba(27,20,13,.92);border:1px solid var(--ln);border-radius:22px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+nav{position:absolute;bottom:0;left:0;right:0;z-index:3;background:linear-gradient(#150e08,#0d0906);border-top:1px solid var(--ln);padding:6px 6px calc(var(--sab) + 4px);box-shadow:0 -10px 30px rgba(0,0,0,.55)}
+nav div.in{display:flex;width:100%}
 nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;color:var(--mt);font-size:10.5px;position:relative;cursor:pointer;transition:.3s}
 nav button svg{width:22px;height:22px;transition:.35s cubic-bezier(.3,1.6,.5,1)}
 nav button.on{color:var(--am)}nav button.on svg{transform:translateY(-3px) scale(1.12)}
 nav button.on::after{content:"";position:absolute;bottom:0;width:18px;height:2px;border-radius:2px;background:var(--or);animation:grow .4s both}
-nav button.plus .pc{width:46px;height:46px;margin-top:-22px;border-radius:50%;background:linear-gradient(135deg,var(--or),var(--am));display:grid;place-items:center;color:#1a0f06;box-shadow:0 8px 22px rgba(223,123,48,.45)}
+nav button.plus .pc{width:46px;height:46px;margin-top:-26px;border-radius:50%;background:linear-gradient(135deg,var(--or),var(--am));display:grid;place-items:center;color:#1a0f06;box-shadow:0 8px 22px rgba(223,123,48,.45)}
 nav button.plus svg{width:24px;height:24px}nav button.plus.on svg{transform:rotate(90deg)}nav button.plus::after{display:none}
 @keyframes grow{from{width:0}}
 .card{background:linear-gradient(160deg,var(--s2),var(--s1));border:1px solid var(--ln);border-radius:18px;padding:14px;margin-bottom:12px;position:relative;overflow:hidden}
@@ -59,7 +59,7 @@ select option{background:#1b140d}
 .seg button{flex:1;border:0;background:none;padding:9px 4px;border-radius:10px;color:var(--mt);cursor:pointer;font-size:13px;transition:.25s}
 .seg button.on{background:linear-gradient(135deg,var(--or),var(--am));color:#1a0f06;font-weight:600}
 .tg{font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--ln);color:var(--am);display:inline-block;margin-inline-end:4px}
-.tg.r{color:var(--rd);border-color:rgba(229,96,77,.4);background:rgba(229,96,77,.08)}.tg.g{color:var(--gr);border-color:rgba(123,201,143,.4)}
+.tg.r{color:#ffd9d2;border-color:#ff7a66;background:#c8402f;font-weight:600}.tg.g{color:var(--gr);border-color:rgba(123,201,143,.4)}
 .tg.pl{animation:pl 2s infinite}@keyframes pl{50%{opacity:.45}}
 .pr{display:flex;align-items:baseline;gap:7px}.pr b{font-family:var(--hf);font-size:18px;color:var(--am)}.pr s{color:var(--mt);font-size:12.5px}.pr i{font-style:normal;font-size:11px;color:var(--gr)}
 .pi{display:flex;gap:12px;align-items:center;cursor:pointer;margin-bottom:10px;padding:10px}
@@ -83,7 +83,7 @@ table.mx{width:100%;border-collapse:collapse;font-size:13px}
 .sw.on{background:rgba(223,123,48,.25);border-color:var(--or)}.sw.on::after{background:var(--or);inset-inline-start:27px;box-shadow:0 0 12px var(--or)}
 .li{display:flex;gap:11px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(223,123,48,.1)}.li:last-child{border:0}
 .ic{width:38px;height:38px;border-radius:12px;background:rgba(223,123,48,.12);color:var(--am);display:grid;place-items:center;flex:none}.ic svg{width:20px;height:20px}
-.ic.r{background:rgba(229,96,77,.12);color:var(--rd)}.ic.g{background:rgba(123,201,143,.12);color:var(--gr)}
+.ic.r{background:rgba(255,122,102,.2);color:#ff8f7d}.ic.g{background:rgba(123,201,143,.12);color:var(--gr)}
 .toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--cr);color:#1a0f06;padding:11px 18px;border-radius:30px;font-weight:600;font-size:14px;z-index:90;box-shadow:0 10px 30px #000a;animation:toast 3s both;max-width:90%;text-align:center}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,20px) scale(.9)}8%,88%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0}}
 .st>*{animation:su .6s cubic-bezier(.2,.8,.2,1) both}
