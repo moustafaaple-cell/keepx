@@ -106,6 +106,14 @@ function letters(){ if(K=='4')return letters4();
  const inK=(d)=>`<path d="${d}" stroke="#efe6d6" stroke-width="16.5" fill="none" class="ik"/>`;
  const inX=(d,i)=>`<path pathLength="1" d="${d}" stroke="url(#gx)" stroke-width="16.5" fill="none" class="ix" style="animation-delay:${1.6+i*.5}s"/>`;
  return`<style>#big .ou,#big .ik{transition:stroke 1.4s ease}#big.dk .ik{stroke:#1a0f06}#big.dk .xo{stroke:url(#gx)}#big .ix{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2.6s var(--e2) forwards}@keyframes dr{to{stroke-dashoffset:0}}#big .ol{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2s var(--e) forwards}</style><svg viewBox="26 26 168 148">${defs}${PATH.k.map((d,i)=>`<path pathLength="1" class="ol ou" d="${d}" stroke="#1a0f06" stroke-width="21" fill="none" style="animation-delay:${.2+i*.25}s"/>`).join('')}${PATH.k.map(inK).join('')}${PATH.x.map((d,i)=>`<path pathLength="1" class="ol xo" d="${d}" stroke="#1a0f06" stroke-width="21" fill="none" style="animation-delay:${.9+i*.25}s"/>`).join('')}${PATH.x.map(inX).join('')}</svg>`}
+function lay4(){const app=document.getElementById('app'),big=document.getElementById('big'),ct=document.getElementById('ct'),st=document.getElementById('st'),en=document.getElementById('en');if(!app||!big||!ct||!st)return;
+ const H=app.clientHeight,W=app.clientWidth,ar=rtl(),sz=ar?(H<640?32:36):26;
+ const slH=3*(sz*1.18+4)+30,slTop=H-94-16-slH;
+ st.style.padding=slTop+'px 28px 0';st.querySelectorAll('.ln span').forEach(e=>e.style.fontSize=sz+'px');
+ if(en)en.style.bottom='calc(env(safe-area-inset-bottom) + 28px)';
+ const ph=Math.min(436,slTop-8+70),pw=ph*312/436;ct.style.cssText+=`;left:${Math.max(0,(W-pw)/2-8)}px;top:8px;width:${pw}px;height:${ph}px`;
+ if(!dock){const ws=Math.min(230,W-(ar?160:205)),cap=ws*83/168,capTop=slTop+slH/2-cap/2-8;big.style.top=(capTop-ws*32/168)+'px';big.style.width=ws+'px';big.style.left=ar?'12px':'auto';big.style.right=ar?'auto':'12px'}}
+addEventListener('resize',()=>lay4());
 function bigPos(){return K=='4'?'left:12px;top:222px;width:364px':K=='1'?'left:-10%;top:42%;width:122%':K=='2'?'left:10%;top:50%;width:80%':'left:-2%;top:46%;width:104%'}
 function btn(){
  if(B=='1')return`<div class="sl1" id="sl"><div class="fill"></div><div class="t">${t('slide')}</div><div class="kn nudge" id="kn"><svg viewBox="0 0 24 24"><path d="${rtl()?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg></div></div>`;
@@ -118,7 +126,7 @@ function build(keep){if(!K)return;document.body.dataset.k=K;document.body.datase
  const lg=`<div id="lg" class="${dock?'on':''}"><div id="slot"></div><div class="ttl">${t('gate')}</div><div class="sub">${t('tier')}</div>${form()}</div>`;
  if(keep){document.getElementById('lg').outerHTML=lg;return}
  app.innerHTML=`<div class="tp">KEEP-X</div><button class="lang" data-a="lang">${rtl()?'EN':'ع'}</button><div id="ct"></div><div id="big" style="${bigPos()}"><div class="fl">${letters()}</div></div><div id="st"><h1><span class="ln"><span>${L('فخامة','Luxury,')}</span></span><span class="ln"><span>${L('تُدار','managed')}</span></span><span class="ln"><span>${L('بلمسة','with a touch')}</span></span></h1><div class="en">${L('LUXURY, MANAGED WITH A TOUCH','KEEP-X · SHOP OWNER')}</div></div><div id="en">${btn()}</div>${lg}<div class="wipe"></div><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#f6f2e9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7"/></svg><p>${t('ok')}</p><small>${t('pv')}</small></div>`;
- const big=document.getElementById('big');requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>big.classList.add('in'),100)));wire();if(K=='4')run4()}
+ const big=document.getElementById('big');requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>big.classList.add('in'),100)));wire();if(K=='4'){lay4();run4()}}
 function enter(){if(dock)return;dock=true;const big=document.getElementById('big'),slot=document.getElementById('slot'),app=document.getElementById('app');
  document.getElementById('st').classList.add('off');const ct=document.getElementById('ct');if(ct)ct.classList.add('off');document.getElementById('en').classList.add('off');
  const a=app.getBoundingClientRect();const lgEl=document.getElementById('lg');lgEl.classList.add('on');
