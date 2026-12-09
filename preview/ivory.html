@@ -660,7 +660,7 @@ function sfSheet(p){if(!p)return'';const im=[p.img,...(p.imgs||[])].filter(Boole
  ${rel.length?`<h3 class="sfs2">${sfL('قد يعجبك أيضاً','You may also like')}</h3><div class="sfg">${rel.slice(0,2).map(sfCard).join('')}</div>`:''}</div></div>`}
 function vCust(){const q=V.cq||'',tab=V.ct||'home',L=S.products.filter(p=>!(S.auto.hide&&tot(p)==0));const hit=q.length>=4?findCode(q):null;
  if(S.logo&&S._tl!==S.logo.length){S._tl=S.logo.length;logoTheme(S.logo,a=>{S.theme={a};save();render(true)})}if(!S.logo&&S.theme){delete S.theme;delete S._tl}
- const P=S.sp||{},g=(k,a,e)=>(P[k]||'').trim()||sfL(a,e),nmS=S.shop||t('shop'),cats=[...new Set(L.map(p=>p.cat))],cf=V.cat||'',sr=(V.cs||'').trim().toLowerCase(),big=V.lay==1;
+ const P=S.sp||{},g=(k,a,e)=>(P[k]||'').trim()||sfL(a,e),nmS=S.shop||t('shop'),cats=[...new Set(L.map(p=>p.cat))].filter(c=>c&&OPT.cat.some(o=>o[0]==c)),cf=V.cat||'',sr=(V.cs||'').trim().toLowerCase(),big=V.lay==1;
  const list=L.filter(p=>(!cf||p.cat==cf)&&(!sr||sfMt(p,sr))&&sfFl(p)).sort(sfSo),fn=(V.fo?1:0)+(V.fz?1:0)+(V.fc?1:0)+(V.fsl?1:0);
  const cc=S.cc||[],cn2=cc.reduce((a,x)=>a+x.q,0),sub=sfCartTot(),FREE=(P.fr===undefined||P.fr==='')?30:+P.fr,hm=new Date().getHours()*60+new Date().getMinutes(),tm=x=>{const m=/^(\d\d?):(\d\d)/.exec(x||'');return m?+m[1]*60+ +m[2]:null},o1=tm(P.o),c1=tm(P.c),open=o1===null||c1===null?(hm>=600&&hm<1380):(c1>o1?hm>=o1&&hm<c1:(hm>=o1||hm<c1));
  const logo=S.logo?`<img src="${S.logo}">`:`<span>${esc((nmS.trim()[0]||'K'))}</span>`;
@@ -750,7 +750,7 @@ function act(el,e){const a=el.dataset.a,v=el.dataset.v;if(!D&&['dname','dprice',
  case'lang':case'setlang':S.lang=a=='setlang'?v:(ar()?'en':'ar');save();render(true);break;
  case'lm':V.mode=v;V.sent=false;render();break;
  case'send':{const x=document.getElementById('id').value.trim();if(x.length<3){toast(t('phone'));return}V.sent=true;toast(t('sent'),1600);render();break}
- case'verify':if(document.getElementById('cd').value=='1234'){document.querySelectorAll('.toast').forEach(e=>e.remove());S.logged=true;save();V={n:'home'};render()}else toast(t('badcode'));break;
+ case'verify':toast(ar()?'الدخول من شاشة الترحيب فقط':'Sign in from the welcome screen');break;
  case'tab':if(v=='add'&&V.n!='add')D=null;V={n:v};render();break;
  case'go':go(v);break;
  case'back':V=V.prev&&V.prev.n?V.prev:{n:'home'};render();break;
@@ -897,7 +897,7 @@ function splash(){const sp=document.getElementById('sp');const u=new URLSearchPa
  function splash2(){sessionStorage.removeItem('sp');sp.style.display='none';splash()}
  document.getElementById('spe').onclick=()=>{vib();speak();sessionStorage.sp=1;alive=false;sp.classList.add('out');setTimeout(()=>sp.style.display='none',950)}}
 /* ---------- entry (ivory portrait screen in entry.html) ---------- */
-function ent(){const u=new URLSearchParams(location.search);if(S.logged||u.get('nosplash')!==null||u.get('shop')||document.getElementById('ent'))return;const f=document.createElement('iframe');f.id='ent';f.title='Keep-X';f.src='entry2.html?bv=7&l='+(S.lang=='en'?'en':'ar')+(S.shop?'&n='+encodeURIComponent(S.shop):'');f.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;border:0;z-index:9999;background:#eadfcc';document.body.appendChild(f)}
+function ent(){const u=new URLSearchParams(location.search);if(S.logged||u.get('nosplash')!==null||u.get('shop')||document.getElementById('ent'))return;const f=document.createElement('iframe');f.id='ent';f.title='Keep-X';f.src='entry3.html?bv=9&l='+(S.lang=='en'?'en':'ar')+(S.shop?'&n='+encodeURIComponent(S.shop):'');f.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;border:0;z-index:9999;background:#eadfcc';document.body.appendChild(f)}
 addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;const f=document.getElementById('ent');if(e.data.keepx=='lang'&&(e.data.lang=='ar'||e.data.lang=='en')){S.lang=e.data.lang;save();document.documentElement.dir=ar()?'rtl':'ltr'}
  if(e.data.keepx=='enter'&&f){S.logged=true;save();V={n:'home'};render();f.style.transition='opacity .7s ease';f.style.opacity='0';setTimeout(()=>f.remove(),750)}});
 /* ---------- boot ---------- */
