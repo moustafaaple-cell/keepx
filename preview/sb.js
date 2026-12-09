@@ -34,7 +34,7 @@ SB.load=async function(again){try{
  SB.shop=sh;const pg=sh.page||{};
  S.shop=sh.name;S.wa=(sh.whatsapp||'').replace(/\D/g,'');if(sh.logo_url)S.logo=sh.logo_url;
  S.sp=Object.assign({},pg,{hg:sh.home_governorate||'',df:sh.delivery_fee,sf:sh.shipping_fee,fr:sh.free_delivery_min,xa:pg.xa||{}});
- S.products=pr.map((r,i)=>Object.assign({},r.data,{id:(r.data&&r.data.id)||i+1,code:r.code,price:+r.price,img:(r.data&&r.data.img)||(r.photos&&r.photos[0])||null,colors:(r.data&&r.data.colors)||[],sizes:(r.data&&r.data.sizes)||[],stock:(r.data&&r.data.stock)||{},name:(r.data&&r.data.name)||{ar:r.name_ar||r.code,en:r.name_en||r.name_ar||r.code}}));
+ S.products=pr.map((r,i)=>Object.assign({cat:'dress',mat:'cotton'},r.data,{id:(r.data&&r.data.id)||i+1,code:r.code,price:+r.price,img:(r.data&&r.data.img)||(r.photos&&r.photos[0])||null,colors:(r.data&&r.data.colors)||[],sizes:(r.data&&r.data.sizes)||[],stock:(r.data&&r.data.stock)||{},name:(r.data&&r.data.name)||{ar:r.name_ar||r.code,en:r.name_en||r.name_ar||r.code}}));
  S.cc=(S.cc||[]).filter(x=>S.products.some(y=>y.id==x.pid));
  SB.ready=true;const pq=new URLSearchParams(location.search).get('p'),h=!again&&pq&&findCode(pq);if(h){V.cp=h.p.id}render(true)}
  catch(e){SB.err='net';SB.ready=true;render(true);toast(sfL('تعذر تحميل المحل، تأكد من الاتصال','Could not load the shop, check your connection'),5000)}};
