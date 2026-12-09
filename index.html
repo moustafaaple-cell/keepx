@@ -51,6 +51,42 @@ input[type=file]{font-size:13px;color:var(--mute)}
 .hero{text-align:center;padding:50px 0 10px}.hero .mono{width:84px;height:84px;margin:0 auto 18px;border:1px solid var(--gold);transform:rotate(45deg);display:flex;align-items:center;justify-content:center}
 .hero .mono span{transform:rotate(-45deg);font-family:var(--serif);font-size:30px;font-weight:700;color:var(--ink)}
 .vac{border:1px solid var(--gold);background:#f6efdc;padding:12px;margin-bottom:14px;font-size:13px;text-align:center}
+
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{width:0}}
+@keyframes shine{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes draw{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+@keyframes splashout{to{opacity:0;visibility:hidden}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.pad>*{animation:up .55s cubic-bezier(.2,.7,.2,1) both}
+.pad>*:nth-child(2){animation-delay:.06s}.pad>*:nth-child(3){animation-delay:.12s}.pad>*:nth-child(4){animation-delay:.18s}.pad>*:nth-child(5){animation-delay:.24s}.pad>*:nth-child(n+6){animation-delay:.3s}
+.top h1{animation:fade .6s both}.top small{animation:fade .9s both}
+.top:after{background:linear-gradient(90deg,transparent,var(--gold),#f3dfa7,var(--gold),transparent);background-size:200% 100%;animation:shine 4s linear infinite}
+.card,.btn,.stat{transition:transform .18s ease,box-shadow .25s ease,background .25s ease,border-color .25s}
+.card:active,.stat:active{transform:scale(.985);border-color:var(--gold)}
+.btn:active{transform:scale(.97)}
+.btn:not(.alt){background-image:linear-gradient(110deg,transparent 35%,rgba(217,189,131,.28) 50%,transparent 65%);background-size:250% 100%;animation:shine 3.6s ease-in-out infinite}
+.btn.alt:active{background:#f6efdc}
+.bar i{animation:grow 1s cubic-bezier(.2,.7,.2,1) .25s both}
+.nav button{transition:color .25s,transform .2s}.nav button:active{transform:scale(.9)}
+.nav button svg{transition:transform .3s cubic-bezier(.3,1.5,.5,1),stroke .25s}.nav button.on svg{transform:translateY(-3px) scale(1.1)}
+.nav button:after{content:"";position:absolute;top:0;left:50%;right:50%;height:2px;background:var(--gold);transition:left .3s,right .3s}
+.nav button.on:after{left:30%;right:30%}
+.sw i{transition:right .28s cubic-bezier(.3,1.4,.5,1),background .25s}.sw{transition:background .25s,border-color .25s}
+.toast{animation:pop .35s both}
+.tag.r{animation:fade 1.2s ease-in-out infinite alternate}
+.hero .mono{animation:pop .9s cubic-bezier(.2,.9,.3,1.2) both}
+.mono svg,.splash svg{width:100%;height:100%}
+.splash{position:fixed;inset:0;background:var(--ink);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:splashout .6s ease 1.9s forwards}
+.splash .d{width:92px;height:92px;position:relative}
+.splash .d path{stroke:var(--gold);fill:none;stroke-width:1.2;stroke-dasharray:300;animation:draw 1.5s ease forwards}
+.splash b{font-family:var(--serif);color:var(--gold2);font-size:30px;margin-top:20px;letter-spacing:6px;animation:fade 1s .9s both}
+.splash small{color:#8b93a8;font-size:11px;letter-spacing:4px;margin-top:8px;animation:fade 1s 1.2s both}
+.rip{position:absolute;border-radius:50%;background:rgba(184,147,74,.3);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+button,.card{position:relative;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -109,4 +145,8 @@ function addp(){const n=$("#n").value.trim(),p=+$("#pr").value;if(!n||!p)return 
 S.products.push({id:Date.now()%100000,name:n,cat:$("#c").value,size:$("#s").value,color:$("#col").value,price:p,stock:+$("#q").value||0,sold:0,img:draft.img});draft={img:""};save();toast("تم حفظ المنتج");tab="products";render()}
 function adj(id,d){const p=S.products.find(x=>x.id==id);if(d<0){if(!p.stock)return toast("المخزون صفر");p.stock--;p.sold++;if(p.stock<3)S.alerts.unshift({t:p.name+(p.stock?" قرب يخلص (باقي "+p.stock+")":" نفد من المخزون"),r:1})}else p.stock++;save();render()}
 render();
+document.addEventListener("pointerdown",e=>{const t=e.target.closest("button,.card");if(!t)return;const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2;const s=document.createElement("span");s.className="rip";s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;t.append(s);setTimeout(()=>s.remove(),650);if(navigator.vibrate)navigator.vibrate(8)});
+function countUp(){document.querySelectorAll(".stat b").forEach(b=>{const to=+b.textContent;if(!to)return;const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);b.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(f)})(t0)})}
+const _r=render;render=function(){_r();if(tab=="stock")countUp()};
+if(!sessionStorage.sp){sessionStorage.sp=1;const d=document.createElement("div");d.className="splash";d.innerHTML='<div class="d"><svg viewBox="0 0 100 100"><path d="M50 8L92 50L50 92L8 50Z"/><path d="M50 24L76 50L50 76L24 50Z" style="animation-delay:.4s"/></svg></div><b>KEEP · X</b><small>PRIVATE CLIENT CARD</small>';document.body.append(d);setTimeout(()=>d.remove(),2600)}
 </script></body></html>
