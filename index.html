@@ -11,7 +11,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
 html,body{height:100%;background:var(--bg);color:var(--cr);font-family:var(--bf);overscroll-behavior:none}
 body{overflow:hidden;font-size:15px}
-button,input,select,textarea{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
 #app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:560px;margin:0 auto;background:radial-gradient(120% 60% at 50% -10%,#2a1b0f 0,var(--bg) 60%)}
 .hd{padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--ln);background:linear-gradient(#150e08,#0d0906);position:relative;z-index:2}
 .hd img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 1px var(--ln),0 4px 14px rgba(223,123,48,.25)}
@@ -70,7 +70,7 @@ select option{background:#1b140d}
 .mono::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(243,179,107,.06) 0 1px,transparent 1px 6px)}
 .mono span{font-family:var(--sf);font-weight:600;font-size:46cqmin;line-height:1;background:linear-gradient(180deg,#fff3dc,#f3b36b 55%,#df7b30);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;z-index:1;padding-bottom:3%}
 .big{font-family:var(--hf);font-size:30px;font-weight:700;background:linear-gradient(180deg,var(--cr),var(--am));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid2 .card{margin:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.grid2 .card{margin:0}
 .bars{display:flex;align-items:flex-end;gap:7px;height:96px;padding-top:6px}
 .bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:10px;color:var(--mt)}
 .bars i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(var(--am),var(--or));transform-origin:bottom;animation:bar .9s cubic-bezier(.2,.9,.3,1) both}
@@ -292,10 +292,11 @@ function vDetail(){const p=S.products.find(x=>x.id==V.id);if(!p){V={n:'products'
 <div class="card gl"><div class="row" style="align-items:flex-start"><div class="th" style="width:96px;height:96px">${thumb(p)}</div><div class="sp"><h3 style="font-size:18px">${esc(nm(p))}</h3>${price(p)}<div class="mt" style="margin-top:6px">${op('cat',p.cat)} · ${op('mat',p.mat)}<br>${op('care',p.care)} · ${op('iron',p.iron)}</div></div></div></div>
 <div class="card"><h3>${t('sizes')} / ${t('colors')}</h3><div class="chips">${chips(SIZES.map(s=>[s,s]),p.sizes,'psz')}</div><div class="chips" style="margin-top:10px">${chips(COLS,p.colors,'pcl')}</div><div class="mt" style="margin-top:8px;font-size:12px">${ar()?'اضغط لإضافة أو إزالة مقاس أو لون. المخزون المسجّل يتحفظ.':'Tap to add or remove a size or color. Recorded stock is kept.'}</div></div>
 <div class="card"><h3 id="stt">${t('stock')} · ${t('total')} ${num(tot(p))}</h3><div class="sc2">${p.colors.map(c=>`<div class="cb"><div class="ch"><span class="dot" style="background:${ch(c)}"></span> ${cn(c)}</div><div class="sg">${p.sizes.map(s=>{const q=p.stock[c+'|'+s]||0;return`<div class="sz"><b>${s}</b><div class="q"><button data-a="stk" data-p="${p.id}" data-k="${c}|${s}" data-d="-1">−</button><span class="${q==0?'z':''}">${num(q)}</span><button data-a="stk" data-p="${p.id}" data-k="${c}|${s}" data-d="1">+</button></div></div>`}).join('')}</div></div>`).join('')}</div></div>
-${p.notes?`<div class="card"><div class="lock">${ico('lock')}${t('ownernote')}</div><p style="margin-top:6px;line-height:1.7">${esc(p.notes)}</p></div>`:''}
-<div class="card"><h3>${t('editp')}</h3><div class="grid2"><label class="f"><span>${t('price')}</span><input type="number" id="ep" value="${p.price}" inputmode="decimal"></label><label class="f"><span>${t('was')} (${t('nodisc')}=0)</span><input type="number" id="eo" value="${p.old||0}" inputmode="decimal"></label></div><button class="btn sm gh" data-a="ep" data-p="${p.id}">${t('save')}</button></div>
+<div class="card"><label class="f" style="margin:0"><span class="lock">${ico('lock')}${t('ownernote')}</span><textarea rows="4" id="en" placeholder="${ar()?'اكتب ملاحظاتك هنا (لا يراها الزبون)':'Write your notes here (customers never see them)'}">${esc(p.notes||'')}</textarea></label></div>
+<div class="card"><h3>${t('editp')}</h3><div class="grid2"><label class="f"><span>${t('price')}</span><input type="number" id="ep" value="${p.price}" inputmode="decimal"></label><label class="f"><span>${t('was')} (${t('nodisc')}=0)</span><input type="number" id="eo" value="${p.old||0}" inputmode="decimal"></label></div></div>
 <div class="card"><h3>${ico('bar','style="width:16px;height:16px;vertical-align:-3px"')} ${t('pbc')}</h3><div class="mt" style="margin-bottom:8px">${t('tapbc')}</div><div data-a="bcz" data-c="${p.code}" style="max-width:260px;margin:0 auto">${bcBox(p.code)}</div></div>
-<button class="btn dg block" data-a="del" data-p="${p.id}">${ico('trash')}${t('del')}</button></div>`}
+<button class="btn block" data-a="ep" data-p="${p.id}" style="margin-top:6px">${ico('check')}${t('save')}</button>
+<button class="btn dg block" style="margin-top:10px" data-a="del" data-p="${p.id}">${ico('trash')}${t('del')}</button></div>`}
 function vAdd(){if(!D)D={name:'',cat:'shirt',mat:'cotton',care:'w30',iron:'mid',colors:[],sizes:[],stock:{},disc:'none',dv:'',price:'',notes:'',supplier:'sup1',img:null,orig:null,show:'after',zoom:1};
  const d=D,w=d.disc=='pct'&&d.dv?+d.price*(1-d.dv/100):d.disc=='new'&&d.dv?+d.dv:+d.price,old=d.disc!='none'&&d.dv?+d.price:null;
  const chips=(arr,sel,a)=>arr.map(x=>`<button class="chip ${sel.includes(x[0])?'on':''}" data-a="${a}" data-v="${x[0]}">${x[3]?`<span class="dot" style="background:${x[3]}"></span>`:''}${x[1]}</button>`).join('');
@@ -411,7 +412,7 @@ function act(el,e){const a=el.dataset.a,v=el.dataset.v;if(!D&&['dname','dprice',
  case'flt':V.f=V.f||{};V.f[el.dataset.k]=el.value;render(true);break;
  case'fq':V.f=V.f||{};V.f.q=el.value;render(true);break;
  case'stk':{const p=S.products.find(x=>x.id==el.dataset.p),k=el.dataset.k;p.stock[k]=Math.max(0,(p.stock[k]||0)+ +el.dataset.d);save();const sp=el.parentElement.querySelector('span');if(sp){sp.textContent=num(p.stock[k]);sp.classList.toggle('z',p.stock[k]==0);sp.classList.remove('tk');void sp.offsetWidth;sp.classList.add('tk')}const h=document.getElementById('stt');if(h)h.textContent=t('stock')+' · '+t('total')+' '+num(tot(p));break}
- case'ep':{const p=S.products.find(x=>x.id==el.dataset.p),pr=+document.getElementById('ep').value,o=+document.getElementById('eo').value;if(!(pr>0)){toast(t('needprice'));return}p.price=pr;p.old=o>pr?o:null;save();toast(t('upd'));render(true);break}
+ case'ep':{const p=S.products.find(x=>x.id==el.dataset.p),pr=+document.getElementById('ep').value,o=+document.getElementById('eo').value,en=document.getElementById('en');if(en)p.notes=en.value;if(!(pr>0)){toast(t('needprice'));return}p.price=pr;p.old=o>pr?o:null;save();toast(t('upd'));render(true);break}
  case'del':if(confirm(t('delq'))){S.products=S.products.filter(x=>x.id!=el.dataset.p);save();toast(t('deleted'));V={n:'products'};render()}break;
  case'bcz':{const c=el.dataset.c;const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:100;background:#000d;display:grid;place-items:center;padding:24px';o.innerHTML=`<div style="width:100%;max-width:420px">${bcBox(c)}<p style="text-align:center;color:#fff;margin-top:12px">${t('close')}</p></div>`;o.onclick=()=>o.remove();document.body.appendChild(o);break}
  /* add */
