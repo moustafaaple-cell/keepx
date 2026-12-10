@@ -52,7 +52,7 @@ OB.open=async function(){let m=document.getElementById('obp');if(m)m.remove();m=
   m.querySelector('#obx').onclick=()=>m.remove();
   m.querySelectorAll('[data-o]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await api('/rest/v1/orders?id=eq.'+b.dataset.o,{method:'PATCH',headers:H(await tok(),{Prefer:'return=minimal'}),body:JSON.stringify({status:b.dataset.s})});OB.open()}catch(x){b.disabled=false;toast(L('تعذر التحديث','Update failed'))}})}
  catch(x){m.innerHTML=head+`<p style="padding:18px">${L('تعذر تحميل الطلبات','Could not load orders')}</p>`;m.querySelector('#obx').onclick=()=>m.remove()}};
-OB.stText=function(){const L2=(a,b)=>ar()?a:b;if(OB.st=='ok')return L2('محفوظ على السيرفر ✓ ','Saved to server ✓ ')+(OB.at?new Date(OB.at).toLocaleTimeString(ar()?'ar-EG-u-nu-latn':'en-GB'):'');if(OB.st=='sync')return L2('جارٍ الحفظ على السيرفر...','Saving to server...');if(OB.st=='err')return L2('تعذر الحفظ على السيرفر','Could not save to server');return ''};
+OB.stText=function(){const L2=(a,b)=>ar()?a:b;if(OB.st=='ok')return L2('محفوظ على السيرفر ✓ ','Saved to server ✓ ')+(OB.at?new Date(OB.at).toLocaleTimeString(ar()?'ar-EG-u-nu-latn':'en-GB'):'');if(OB.st=='sync')return L2('جارٍ الحفظ على السيرفر...','Saving to server...');if(OB.st=='err')return L2('تعذر الحفظ على السيرفر','Could not save to server')+(OB.err?' · '+String(OB.err).slice(0,90):'');return ''};
 OB.note=function(){const d=document.getElementById('obst');if(d)d.textContent=OB.stText()};
 OB.custURL=function(){const o=ld();if(!o||!o.shop||!o.shop.slug)return null;return location.origin+location.pathname+'?v=21&shop='+o.shop.slug};
 OB.openCust=function(){const u=OB.custURL();if(u)window.open(u,'_blank')};
