@@ -32,7 +32,7 @@ async function push(){if(busy){again=true;return}busy=true;OB.st='sync';OB.note&
  finally{busy=false;if(again){again=false;setTimeout(push,500)}}}
 OB.sync=function(){if(OB._p||!ld()||!OB.on)return;S.obDirty=1;clearTimeout(tm);tm=setTimeout(push,2500)};
 OB.start=async function(){const o=ld();if(!o||!o.shop)return;OB.on=false;
- try{const t=await tok(),s=o.shop.id;if(S.obShop!=s){S.obShop=s;S.products=[];S.obDirty=0}
+ try{const t=await tok(),s=o.shop.id;if(S.obShop!=s){S.obShop=s;S.products=[];S.sales=[];S.log=[];S.obDirty=0}
   else if(S.obDirty){OB.on=true;await push()}
   const [sh,pr]=await Promise.all([api('/rest/v1/shops?select=*&id=eq.'+s,{headers:H(t)}),api('/rest/v1/products?select=*&shop_id=eq.'+s+'&order=created_at',{headers:H(t)})]);
   if(!S.obDirty){const old=new Map(S.products.map(p=>[String(p.code),p]));S.products=pr.map(r=>{const m=mapIn(r),l=old.get(String(r.code));return Object.assign(m,l?{cost:l.cost,supplier:l.supplier,lastSale:l.lastSale,created:l.created}:{})});}
