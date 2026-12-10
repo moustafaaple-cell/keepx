@@ -52,5 +52,7 @@ OB.open=async function(){let m=document.getElementById('obp');if(m)m.remove();m=
   m.querySelector('#obx').onclick=()=>m.remove();
   m.querySelectorAll('[data-o]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await api('/rest/v1/orders?id=eq.'+b.dataset.o,{method:'PATCH',headers:H(await tok(),{Prefer:'return=minimal'}),body:JSON.stringify({status:b.dataset.s})});OB.open()}catch(x){b.disabled=false;toast(L('تعذر التحديث','Update failed'))}})}
  catch(x){m.innerHTML=head+`<p style="padding:18px">${L('تعذر تحميل الطلبات','Could not load orders')}</p>`;m.querySelector('#obx').onclick=()=>m.remove()}};
+OB.custURL=function(){const o=ld();if(!o||!o.shop||!o.shop.slug)return null;return location.origin+location.pathname+'?v=21&shop='+o.shop.slug};
+OB.openCust=function(){const u=OB.custURL();if(u)window.open(u,'_blank')};
 OB.start();
 })();
