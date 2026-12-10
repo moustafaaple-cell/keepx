@@ -364,7 +364,7 @@ function seed(){
 }
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.products)S=seed();S.dis=S.dis||{};S.cart=S.cart||[];S.xm=S.xm||[];S.xc=S.xc||[];S.xm.forEach(m=>{if(!OPT.mat.some(o=>o[0]==m[0]))OPT.mat.push(m)});S.xc.forEach(c=>{if(!COLS.some(o=>o[0]==c[0]))COLS.push(c)});S.products.forEach(p=>{if(p.cost==null)p.cost=0;if(p.cat=='bag'||p.cat=='shoes')onCat(p)})}
 function save(){if(window._ns)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Storage full')}if(window.OB&&!OB._p)OB.sync()}
-function loadOB(){if(window.OB||window._obl||window._ns||new URLSearchParams(location.search).get('shop'))return;try{if(!localStorage.kxo)return}catch(e){return}window._obl=1;const s=document.createElement('script');s.src='https://moustafaaple-cell.github.io/keepx/preview/ob.js?v=23';document.head.appendChild(s)}
+function loadOB(){if(window.OB||window._obl||window._ns||new URLSearchParams(location.search).get('shop'))return;try{if(!localStorage.kxo)return}catch(e){return}window._obl=1;const s=document.createElement('script');s.src='https://moustafaaple-cell.github.io/keepx/preview/ob.js?v=24';document.head.appendChild(s)}
 const t=(k,o)=>{let s=(T[k]||[k,k])[S.lang=='ar'?0:1];if(o)for(const x in o)s=s.replace('{'+x+'}',o[x]);return s};
 const ar=()=>S.lang=='ar';
 const op=(g,k)=>{const r=OPT[g].find(x=>x[0]==k)||(g=='care'?OPT.bagcare.find(x=>x[0]==k):0);return r?r[ar()?1:2]:k};
