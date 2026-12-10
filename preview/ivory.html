@@ -364,7 +364,7 @@ function seed(){
 }
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.products)S=seed();S.dis=S.dis||{};S.cart=S.cart||[];S.xm=S.xm||[];S.xc=S.xc||[];S.xm.forEach(m=>{if(!OPT.mat.some(o=>o[0]==m[0]))OPT.mat.push(m)});S.xc.forEach(c=>{if(!COLS.some(o=>o[0]==c[0]))COLS.push(c)});S.products.forEach(p=>{if(p.cost==null)p.cost=0;if(p.cat=='bag'||p.cat=='shoes')onCat(p)})}
 function save(){if(window._ns)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Storage full')}if(window.OB&&!OB._p)OB.sync()}
-function loadOB(){if(window.OB||window._obl||window._ns||new URLSearchParams(location.search).get('shop'))return;try{if(!localStorage.kxo)return}catch(e){return}window._obl=1;const s=document.createElement('script');s.src='https://moustafaaple-cell.github.io/keepx/preview/ob.js?v=21';document.head.appendChild(s)}
+function loadOB(){if(window.OB||window._obl||window._ns||new URLSearchParams(location.search).get('shop'))return;try{if(!localStorage.kxo)return}catch(e){return}window._obl=1;const s=document.createElement('script');s.src='https://moustafaaple-cell.github.io/keepx/preview/ob.js?v=22';document.head.appendChild(s)}
 const t=(k,o)=>{let s=(T[k]||[k,k])[S.lang=='ar'?0:1];if(o)for(const x in o)s=s.replace('{'+x+'}',o[x]);return s};
 const ar=()=>S.lang=='ar';
 const op=(g,k)=>{const r=OPT[g].find(x=>x[0]==k)||(g=='care'?OPT.bagcare.find(x=>x[0]==k):0);return r?r[ar()?1:2]:k};
@@ -426,7 +426,7 @@ function sale(pid,c,s,q,tag,pr){const p=S.products.find(x=>x.id==pid),k=c+'|'+s,
  if(tag)lines.forEach(l=>S.log.unshift({t:now(),l}));S.log=S.log.slice(0,30);
  save();return lines}
 /* ---------- views ---------- */
-function hdr(title){return`<div class="hd"><span class="wm"><b>K</b><i>X</i></span><h1>${title}</h1>${S.vac.on?`<span class="tag">${ico('moon','style="width:11px;height:11px;vertical-align:-2px"')} ${t('vacon')}</span>`:''}<button class="ib" data-a="lang" aria-label="lang">${ar()?'EN':'ع'}</button></div><div class="sample">${t('sample')}</div>`}
+function hdr(title){return`<div class="hd"><span class="wm"><b>K</b><i>X</i></span><h1>${title}</h1>${S.vac.on?`<span class="tag">${ico('moon','style="width:11px;height:11px;vertical-align:-2px"')} ${t('vacon')}</span>`:''}<button class="ib" data-a="lang" aria-label="lang">${ar()?'EN':'ع'}</button></div>${S.logged||window._ns?'':`<div class="sample">${t('sample')}</div>`}`}
 function vLogin(){const em=V.mode=='email';return`<div id="app" style="justify-content:center;padding:26px"><div class="st" style="text-align:center">
 <img src="${LOGO}" style="width:96px;height:96px;border-radius:26px;box-shadow:0 0 0 1px var(--ln),0 10px 40px rgba(223,123,48,.35);margin:0 auto 14px;display:block">
 <h1 style="font-family:var(--hf);font-size:26px;background:linear-gradient(90deg,var(--cr),var(--am));-webkit-background-clip:text;background-clip:text;color:transparent">${t('gate')}</h1><p class="mt" style="margin:6px 0 20px">${t('tier')}</p>
