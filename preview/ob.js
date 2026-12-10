@@ -12,7 +12,7 @@ async function up(d,t){if(!/^data:image/.test(d))return d;const b=await (await f
  const r=await fetch(U+'/storage/v1/object/photos/'+path,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+t,'Content-Type':b.type,'x-upsert':'true'},body:b});if(!r.ok)throw new Error('upload '+r.status);return U+'/storage/v1/object/public/photos/'+path}
 async function upAll(t){let n=0;for(const p of S.products){if(p.img&&/^data:/.test(p.img)){p.img=await up(p.img,t);n++}if(p.imgs)for(let i=0;i<p.imgs.length;i++)if(/^data:/.test(p.imgs[i])){p.imgs[i]=await up(p.imgs[i],t);n++}}
  if(S.logo&&/^data:/.test(S.logo)){S.logo=await up(S.logo,t);n++}
- if(S.sp)for(const k of Object.keys(S.sp))if(typeof S.sp[k]=='string'&&/^data:image/.test(S.sp[k])){S.sp[k]=await up(S.sp[k],t);n++}
+ if(S.sp)for(const k of Object.keys(S.sp)){const w=S.sp[k];if(typeof w=='string'&&/^data:image/.test(w)){S.sp[k]=await up(w,t);n++}else if(Array.isArray(w))for(let i=0;i<w.length;i++)if(typeof w[i]=='string'&&/^data:image/.test(w[i])){w[i]=await up(w[i],t);n++}}
  return n}
 const PRIV=['cost','supplier','lastSale','created'];
 const pub=p=>{const d=Object.assign({},p);PRIV.forEach(k=>delete d[k]);return d};
