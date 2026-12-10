@@ -28,7 +28,7 @@ async function push(){if(busy){again=true;return}busy=true;OB.st='sync';OB.note&
   const have=await api('/rest/v1/products?select=code&shop_id=eq.'+s,{headers:H(t)}),mine=new Set(S.products.map(p=>String(p.code))),gone=have.map(x=>x.code).filter(c=>!mine.has(c));
   if(gone.length)await api('/rest/v1/products?shop_id=eq.'+s+'&code=in.('+gone.map(c=>'"'+c+'"').join(',')+')',{method:'DELETE',headers:H(t)});
   S.obDirty=0;persist();OB.st='ok';OB.at=Date.now();OB.note()}
- catch(e){OB.st='err';OB.err=e.message;S.obDirty=1;persist();try{toast(ar()?'تعذر الحفظ على السيرفر، ستتم إعادة المحاولة':'Could not save to server, will retry')}catch(x){}}
+ catch(e){OB.st='err';OB.err=e.message;S.obDirty=1;persist();clearTimeout(tm);tm=setTimeout(()=>{if(S.obDirty)push()},20000);try{toast(ar()?'تعذر الحفظ على السيرفر، ستتم إعادة المحاولة':'Could not save to server, will retry')}catch(x){}}
  finally{busy=false;if(again){again=false;setTimeout(push,500)}}}
 OB.sync=function(){if(OB._p||!ld()||!OB.on)return;S.obDirty=1;clearTimeout(tm);tm=setTimeout(push,2500)};
 OB.start=async function(){const o=ld();if(!o||!o.shop)return;OB.on=false;
