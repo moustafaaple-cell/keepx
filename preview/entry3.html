@@ -179,6 +179,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  if(a=='usecode'){grab();useCode=true;ERR='';build(true)}
  if(a=='usepw'){grab();useCode=false;ERR='';build(true)}
  if(a=='otpopt'){localStorage.kxotp=b.checked?'1':'0'}
+ if(a=='fp'){grab();mode='fp';sent=false;ERR='';build(true)}
+ if(a=='fpsend')doRecover();
+ if(a=='rpsave')doReset(b);
  if(a=='signin')doSignin();
  if(a=='back'){sent=false;ERR='';build(true)}
  if(a=='other'){OS=null;localStorage.removeItem('kxo');build(true)}
