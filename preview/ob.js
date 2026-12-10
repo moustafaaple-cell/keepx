@@ -19,7 +19,7 @@ const pub=p=>{const d=Object.assign({},p);PRIV.forEach(k=>delete d[k]);return d}
 const mapIn=r=>Object.assign({},r.data,{code:r.code,price:+r.price,cost:(r.data&&r.data.cost)||0});
 let busy=false,again=false,tm=null;
 function persist(){OB._p=1;try{save()}finally{OB._p=0}}
-async function push(){if(busy){again=true;return}busy=true;OB.st='sync';
+async function push(){if(busy){again=true;return}busy=true;OB.st='sync';OB.note&&OB.note();
  try{const t=await tok(),s=sid();if(!t||!s)return;const n=await upAll(t);if(n)persist();
   const P=S.sp||{},page=Object.assign({},P);['hg','df','sf','fr'].forEach(k=>delete page[k]);const num=v=>(v===undefined||v==='')?null:+v;
   await api('/rest/v1/shops?id=eq.'+s,{method:'PATCH',headers:H(t),body:JSON.stringify({name:S.shop||'Shop',whatsapp:S.wa||null,logo_url:S.logo&&!/^data:/.test(S.logo)?S.logo:null,home_governorate:P.hg||null,delivery_fee:num(P.df)??2,shipping_fee:num(P.sf)??5,free_delivery_min:num(P.fr)??30,page})});
@@ -27,8 +27,8 @@ async function push(){if(busy){again=true;return}busy=true;OB.st='sync';
   if(rows.length)await api('/rest/v1/products?on_conflict=shop_id,code',{method:'POST',headers:H(t,{Prefer:'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify(rows)});
   const have=await api('/rest/v1/products?select=code&shop_id=eq.'+s,{headers:H(t)}),mine=new Set(S.products.map(p=>String(p.code))),gone=have.map(x=>x.code).filter(c=>!mine.has(c));
   if(gone.length)await api('/rest/v1/products?shop_id=eq.'+s+'&code=in.('+gone.map(c=>'"'+c+'"').join(',')+')',{method:'DELETE',headers:H(t)});
-  S.obDirty=0;persist();OB.st='ok';OB.at=Date.now()}
- catch(e){OB.st='err';OB.err=e.message;S.obDirty=1;persist()}
+  S.obDirty=0;persist();OB.st='ok';OB.at=Date.now();OB.note()}
+ catch(e){OB.st='err';OB.err=e.message;S.obDirty=1;persist();try{toast(ar()?'تعذر الحفظ على السيرفر، ستتم إعادة المحاولة':'Could not save to server, will retry')}catch(x){}}
  finally{busy=false;if(again){again=false;setTimeout(push,500)}}}
 OB.sync=function(){if(OB._p||!ld()||!OB.on)return;S.obDirty=1;clearTimeout(tm);tm=setTimeout(push,2500)};
 OB.start=async function(){const o=ld();if(!o||!o.shop)return;OB.on=false;
@@ -37,8 +37,8 @@ OB.start=async function(){const o=ld();if(!o||!o.shop)return;OB.on=false;
   const [sh,pr]=await Promise.all([api('/rest/v1/shops?select=*&id=eq.'+s,{headers:H(t)}),api('/rest/v1/products?select=*&shop_id=eq.'+s+'&order=created_at',{headers:H(t)})]);
   if(!S.obDirty){const old=new Map(S.products.map(p=>[String(p.code),p]));S.products=pr.map(r=>{const m=mapIn(r),l=old.get(String(r.code));return Object.assign(m,l?{cost:l.cost,supplier:l.supplier,lastSale:l.lastSale,created:l.created}:{})});}
   const x=sh[0];if(x&&!S.obInit){S.obInit=s;S.shop=x.name||S.shop;S.wa=x.whatsapp||S.wa;if(x.logo_url)S.logo=x.logo_url;S.sp=Object.assign({},x.page||{},{hg:x.home_governorate||'',df:x.delivery_fee,sf:x.shipping_fee,fr:x.free_delivery_min})}
-  OB.on=true;persist();render(true);OB.st='ok'}
- catch(e){OB.st='err';OB.err=e.message;OB.on=true}};
+  OB.on=true;persist();render(true);OB.st='ok';OB.at=Date.now();OB.note()}
+ catch(e){OB.st='err';OB.err=e.message;OB.on=true;OB.note()}};
 const e=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ST={new:['جديد','New'],confirmed:['مؤكد','Confirmed'],delivered:['تم التسليم','Delivered'],cancelled:['ملغي','Cancelled']};
 const L=(a,b)=>ar()?a:b;
@@ -52,6 +52,8 @@ OB.open=async function(){let m=document.getElementById('obp');if(m)m.remove();m=
   m.querySelector('#obx').onclick=()=>m.remove();
   m.querySelectorAll('[data-o]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await api('/rest/v1/orders?id=eq.'+b.dataset.o,{method:'PATCH',headers:H(await tok(),{Prefer:'return=minimal'}),body:JSON.stringify({status:b.dataset.s})});OB.open()}catch(x){b.disabled=false;toast(L('تعذر التحديث','Update failed'))}})}
  catch(x){m.innerHTML=head+`<p style="padding:18px">${L('تعذر تحميل الطلبات','Could not load orders')}</p>`;m.querySelector('#obx').onclick=()=>m.remove()}};
+OB.stText=function(){const L2=(a,b)=>ar()?a:b;if(OB.st=='ok')return L2('محفوظ على السيرفر ✓ ','Saved to server ✓ ')+(OB.at?new Date(OB.at).toLocaleTimeString(ar()?'ar-EG-u-nu-latn':'en-GB'):'');if(OB.st=='sync')return L2('جارٍ الحفظ على السيرفر...','Saving to server...');if(OB.st=='err')return L2('تعذر الحفظ على السيرفر','Could not save to server');return ''};
+OB.note=function(){const d=document.getElementById('obst');if(d)d.textContent=OB.stText()};
 OB.custURL=function(){const o=ld();if(!o||!o.shop||!o.shop.slug)return null;return location.origin+location.pathname+'?v=21&shop='+o.shop.slug};
 OB.openCust=function(){const u=OB.custURL();if(u)window.open(u,'_blank')};
 OB.start();
